@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaos Chess</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h2>Game Modes</h2>
+      <button id="close-sidebar" title="Collapse">◀</button>
+    </div>
+    <ul id="mode-list">
+      <li class="mode-item" data-mode="Normal">Normal</li>
+      <li class="mode-item" data-mode="1v1v1v1">1v1v1v1</li>
+      <li class="mode-item" data-mode="Open-World">Open-World</li>
+      <li class="mode-item active" data-mode="Physics">Physics</li>
+      <li class="mode-item" data-mode="Alternate">Alternate</li>
+      <li class="mode-item" data-mode="SCP-096">SCP-096</li>
+      <li class="mode-item" data-mode="Minesweeper">Minesweeper</li>
+      <li class="mode-item" data-mode="Spider">Spider</li>
+    </ul>
+  </aside>
+
+  <main id="game-area">
+    <div id="hud">
+      <button id="open-sidebar" title="Modes">☰ Modes</button>
+      <span id="mode-label">Mode: Physics</span>
+      <span id="turn-label">Turn: White</span>
+      <span id="status-label">Status: Active</span>
+      <button id="debug-toggle-btn">🛠 Debug</button>
+      <button id="reset-btn">Reset Board</button>
+    </div>
+
+    <div id="net-bar">
+      <button id="host-room-btn">Host Room</button>
+      <input id="room-code-input" type="text" maxlength="10" placeholder="ROOM CODE" aria-label="Room Code" />
+      <button id="join-room-btn">Join Room</button>
+      <button id="leave-room-btn" class="hidden">Leave</button>
+      <span id="seat-label">Seat: Local</span>
+      <span id="net-status">Ready to host or join</span>
+    </div>
+
+    <div id="game-over-banner" class="hidden"></div>
+
+    <div id="play-stage">
+      <canvas id="board" width="640" height="640"></canvas>
+
+      <aside id="physics-panel">
+        <div class="panel-title">Force (1–20)</div>
+        <div id="force-readout">No piece selected</div>
+        <div id="force-range-hint">Allowed: —</div>
+
+        <div id="force-bar-wrap">
+          <div id="force-track">
+            <div id="force-allowed-zone"></div>
+            <div id="force-fill"></div>
+          </div>
+          <input
+            type="range"
+            id="force-slider"
+            min="1"
+            max="20"
+            value="1"
+            step="1"
+            disabled
+          />
+          <div id="force-ticks">
+            <span>20</span>
+            <span>15</span>
+            <span>10</span>
+            <span>5</span>
+            <span>1</span>
+          </div>
+        </div>
+
+        <div id="spin-control" class="hidden">
+          <div class="panel-title">Bishop Spin</div>
+          <div id="spin-readout">0 (Neutral)</div>
+          <input
+            type="range"
+            id="spin-slider"
+            min="-15"
+            max="15"
+            value="0"
+            step="1"
+          />
+          <div class="spin-labels">
+            <span>Left</span>
+            <span>Right</span>
+          </div>
+        </div>
+
+        <div id="piece-stats">Select a friendly piece, aim with your cursor, and click to launch.</div>
+      </aside>
+    </div>
+
+    <section id="debug-panel" class="hidden">
+      <div class="debug-header">
+        <strong>Troubleshooting & Diagnostics</strong>
+        <div class="debug-actions">
+          <button id="toggle-hitbox-btn">Shaded Hitboxes: ON</button>
+          <button id="step-frame-btn">Step 1 Frame</button>
+          <button id="force-turn-btn">Force Next Turn</button>
+        </div>
+      </div>
+      <div id="debug-meta">Sprites: checking... | Alive: 32 | Simulating: false</div>
+      <div id="debug-log">Ready.</div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
